@@ -3,19 +3,31 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      release-tag:
+        description: Published version tag to verify (for example, v1.14.2)
+        required: true
+        type: string
 
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ inputs.release-tag || github.ref_name }}
+  cancel-in-progress: false
+
 jobs:
   release:
-    name: Build and Publish Release
+    name: Build & Prepare Release
     runs-on: ubuntu-latest
     steps:
       - name: Checkout tagged commit
         uses: actions/checkout@v5
         with:
+          ref: refs/tags/${{ inputs.release-tag || github.ref_name }}
           fetch-depth: 0
+          persist-credentials: false
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -27,36 +39,89 @@ jobs:
         run: |
           npm run validate
           npm test
-      - name: Verify tag matches manifest version
-        env:
-          RELEASE_TAG: ${{ github.ref_name }}
-        run: |
-          python - <<'PY'
-          import json, os
-          version = json.load(open("module.json", encoding="utf-8"))["version"]
-          expected = f"v{version}"
-          if os.environ["RELEASE_TAG"] != expected:
-              raise SystemExit(f"Tag {os.environ['RELEASE_TAG']!r} does not match module version {expected!r}")
-          print(f"OK: {expected} matches module.json")
-          PY
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Build module ZIPs
-        run: python dev-tools/buildScripts/build_release.py --dist dist --ref "${GITHUB_SHA}" --allow-dirty
-      - name: Verify expected assets
+      - name: Verify tag matches manifest version
+        shell: python
+        env:
+          RELEASE_TAG: ${{ inputs.release-tag || github.ref_name }}
         run: |
-          VERSION="$(python -c 'import json; print(json.load(open("module.json"))["version"])')"
-          test -f "dist/dnd5e-2024-cleric-domains.zip"
-          test -f "dist/dnd5e-2024-cleric-domains-${VERSION}.zip"
-          test -f module.json
-      - name: Create GitHub release and upload assets
-        uses: softprops/action-gh-release@v2
-        with:
-          draft: true
-          generate_release_notes: true
-          files: |
-            dist/dnd5e-2024-cleric-domains.zip
-            dist/dnd5e-2024-cleric-domains-*.zip
-            module.json
+          import json
+          import os
+          from pathlib import Path
+
+          version = json.loads(Path("module.json").read_bytes())["version"]
+          expected = f"v{version}"
+          actual = os.environ["RELEASE_TAG"]
+          if actual != expected:
+              raise SystemExit(f"Tag {actual!r} does not match module version {expected!r}")
+          print(f"OK: {actual} matches module.json")
+      - name: Build module ZIPs
+        run: python dev-tools/buildScripts/build_release.py --dist dist --ref HEAD --allow-dirty
+      - name: Prepare or verify GitHub release assets
+        shell: python
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release-tag || github.ref_name }}
+          VERIFY_ONLY: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import time
+
+          tag = os.environ["RELEASE_TAG"]
+          verify_only = os.environ["VERIFY_ONLY"] == "true"
+          archive = "dnd5e-2024-cleric-domains"
+          version = tag.removeprefix("v")
+          paths = [
+              Path(f"dist/{archive}.zip"),
+              Path(f"dist/{archive}-{version}.zip"),
+              Path("module.json"),
+          ]
+          digests = {path.name: "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+
+          # Re-read release state after each write, even if GitHub reported an error.
+          for delay in (1, 2, 4, 8, 0):
+              result = subprocess.run(
+                  ["gh", "release", "view", tag, "--json", "isDraft,assets"],
+                  capture_output=True, text=True,
+              )
+              if result.returncode == 0:
+                  release = json.loads(result.stdout)
+                  if verify_only and release["isDraft"]:
+                      raise SystemExit(f"Release {tag} must be published before verification")
+                  uploaded = {
+                      asset["name"]: asset.get("digest")
+                      for asset in release["assets"] if asset["state"] == "uploaded"
+                  }
+                  missing = [str(path) for path in paths if path.name not in uploaded]
+                  mismatched = [
+                      name for name, digest in digests.items() if name in uploaded and uploaded[name] != digest
+                  ]
+                  if mismatched:
+                      raise SystemExit(f"SHA-256 mismatch for {tag}: {', '.join(mismatched)}")
+                  if not missing:
+                      print(f"OK: all {len(paths)} assets of {tag} match the validated build (SHA-256)")
+                      break
+                  if not release["isDraft"]:
+                      raise SystemExit(f"Published release {tag} is missing: {', '.join(missing)}")
+                  if delay:
+                      subprocess.run(["gh", "release", "upload", tag, *missing])
+              elif result.stderr.strip() == "release not found" and not verify_only:
+                  if delay:
+                      subprocess.run(
+                          ["gh", "release", "create", tag, "--verify-tag", "--draft", "--generate-notes"]
+                      )
+              else:
+                  print(result.stderr.strip(), flush=True)
+
+              if delay:
+                  time.sleep(delay)
+          else:
+              raise SystemExit(f"Could not verify release assets for {tag} after retries")
