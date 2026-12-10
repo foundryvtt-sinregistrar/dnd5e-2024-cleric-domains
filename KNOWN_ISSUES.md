@@ -9,6 +9,6 @@ The browser console can show a deprecated `Babele.get` warning and missing `rang
 - `ravanno-dnd5e-es/babele-register.js` calls the deprecated `Babele.get` API;
 - `ravanno-dnd5e-es/compendium/dnd5e.spells.json` requests a `range` converter that is not registered during that module's load.
 
-This does not block version 0.0.2. The Cleric Domains compendium and its 19 translated entries load correctly, and its own structured converters preserve the mechanical `range` and `target` fields.
+During the 0.0.2 test, the Cleric Domains compendium and its 19 translated entries loaded correctly. The structured converters preserved the mechanical `range` and `target` fields.
 
 The fix belongs in `ravanno-dnd5e-es`: migrate away from `Babele.get` and register or remove its `range` converter. This project intentionally does not register a global compatibility converter that could mask or interfere with another translation module.

@@ -6,8 +6,9 @@
 - **Package ID:** `dnd5e-2024-cleric-domains`
 - **Package Title:** `D&D5e — 2024 Subclasses: Cleric Domains`
 - **Package URL:** `https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains`
-- **Manifest URL:** `https://raw.githubusercontent.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/main/module.json`
+- **Manifest URL:** `https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases/latest/download/module.json`
 - **Package Tags:** Content Packs
+- **Verified compatibility for 1.14.2:** Foundry VTT 14.371, D&D5e 6.1.2, Player’s Handbook 2024 3.0.0
 
 ## Short summary
 

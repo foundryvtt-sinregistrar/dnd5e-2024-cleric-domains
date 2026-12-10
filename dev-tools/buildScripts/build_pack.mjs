@@ -6,6 +6,7 @@ import { CONTENT_FOLDERS, CONTENT_ITEMS } from "../../data/index.mjs";
 const packPath = fileURLToPath(new URL("../../packs/classes24", import.meta.url));
 await rm(packPath, { recursive: true, force: true });
 const db = new ClassicLevel(packPath, { valueEncoding: "json" });
+// Preserve the original document provenance. Verified package compatibility is declared in module.json.
 const stats = { compendiumSource: null, duplicateSource: null, coreVersion: "14.368", systemId: "dnd5e", systemVersion: "6.0.3", createdTime: Date.UTC(2026, 9, 3), modifiedTime: Date.UTC(2026, 9, 3), lastModifiedBy: null, exportSource: null };
 const operations = [];
 for (const source of CONTENT_FOLDERS) operations.push({ type: "put", key: `!folders!${source._id}`, value: { ...structuredClone(source), type: "Item", folder: null, description: "", sorting: "m", flags: {}, _stats: structuredClone(stats) } });

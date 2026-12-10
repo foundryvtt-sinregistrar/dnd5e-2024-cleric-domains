@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [1.14.2] - 2026-12-10
+
+### Changed
+
+- Verified all three domains with Foundry VTT 14.371, D&D5e 6.1.2, and Player’s Handbook 2024 3.0.0.
+
+### Fixed
+
+- Wrath of the Storm rolls 2d8 lightning or thunder damage, with half damage on a successful Dexterity save and a minimum of one use per long rest.
+- Stormborn has a cost-free activity that posts the optional reminder to adjust flying speed on the character sheet.
+
 ## [1.14.1] - 2026-11-27
 
 ### Changed

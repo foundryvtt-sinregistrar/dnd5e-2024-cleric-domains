@@ -7,9 +7,9 @@
 </p>
 
 ![Foundry minimum](https://img.shields.io/badge/Foundry_min-14.367%2B-green)
-![Foundry verified](https://img.shields.io/badge/Foundry_verified-14.370-blue)
+![Foundry verified](https://img.shields.io/badge/Foundry_verified-14.371-blue)
 ![dnd5e minimum](https://img.shields.io/badge/dnd5e_min-6.0.3%2B-blue)
-![dnd5e verified](https://img.shields.io/badge/dnd5e_verified-6.1.1-blue)
+![dnd5e verified](https://img.shields.io/badge/dnd5e_verified-6.1.2-blue)
 [![Última versión](https://img.shields.io/github/v/release/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains?label=versi%C3%B3n)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases/latest)
 [![Descargas](https://img.shields.io/github/downloads/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/latest/total?label=descargas)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases/latest)
 [![Descargas totales](https://img.shields.io/github/downloads/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/total?label=descargas%20totales)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases)
@@ -18,13 +18,13 @@ Añade los dominios de clérigo del Conocimiento, la Naturaleza y la Tempestad d
 
 ## Estado
 
-Compatible con Foundry VTT 14.367 o posterior y dnd5e 6.0.3 o posterior. Versión actual: 1.14.1. Su contenido se verificó como 1.14.0 con Foundry VTT 14.370 y dnd5e 6.1.1.
+La versión **1.14.2** se verificó con Foundry VTT **14.371**, dnd5e **6.1.2** y Player’s Handbook 2024 **3.0.0**.
 
 ## Requisitos
 
 - Foundry VTT 14.367 o posterior.
 - El sistema dnd5e 6.0.3 o posterior.
-- El módulo oficial *Dungeons & Dragons Player's Handbook* (PHB 2024).
+- El módulo oficial *Dungeons & Dragons Player's Handbook* (PHB 2024), versión 2.2.0 o posterior.
 
 ## Instalación
 
@@ -41,6 +41,8 @@ Actívalo junto con dnd5e y el PHB 2024 en el mundo correspondiente.
 El compendio nativo **D&D 2024 - Cleric Domains** contiene 19 documentos organizados en tres carpetas. Arrastra el dominio y sus rasgos al clérigo como lo harías con cualquier contenido de compendio de dnd5e.
 
 Los rasgos se adaptan a los niveles de subclase 3, 6, 10 y 14. Algunas opciones de 2014 requieren gastar un uso de Canalizar divinidad o una configuración manual; cada caso se documenta en la nota secreta para el DJ del rasgo correspondiente.
+
+En el Dominio de la Tempestad, elige relámpago o trueno en la tirada de daño de Ira de la Tormenta. Usa la actividad de Nacido de la Tormenta para mostrar un recordatorio de cuándo ajustar la velocidad de vuelo en la ficha.
 
 ## Actualización
 
