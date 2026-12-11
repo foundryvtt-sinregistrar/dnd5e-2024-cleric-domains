@@ -2,19 +2,16 @@
 
 **Español** | [English](README.en.md)
 
+![Foundry VTT verificado](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/main/module.json&query=%24.compatibility.verified&label=Foundry%20VTT%20verificado&color=blue&logo=foundryvirtualtabletop&logoColor=white)
+![dnd5e verificado](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/main/module.json&query=%24.relationships.systems%5B0%5D.compatibility.verified&label=dnd5e%20verificado&color=blue&logo=dungeonsanddragons&logoColor=red)
+[![Descargas](https://img.shields.io/github/downloads/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/total?label=Descargas)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases)
+
+
 <p align="center">
   <img src="docs/foundry/assets/banner-cleric-domains.webp" alt="D&D5e Cleric Domains: tres dominios clásicos de clérigo">
 </p>
 
-![Foundry minimum](https://img.shields.io/badge/Foundry_min-14.367%2B-green)
-![Foundry verified](https://img.shields.io/badge/Foundry_verified-14.371-blue)
-![dnd5e minimum](https://img.shields.io/badge/dnd5e_min-6.0.3%2B-blue)
-![dnd5e verified](https://img.shields.io/badge/dnd5e_verified-6.1.2-blue)
-[![Última versión](https://img.shields.io/github/v/release/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains?label=versi%C3%B3n)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases/latest)
-[![Descargas](https://img.shields.io/github/downloads/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/latest/total?label=descargas)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases/latest)
-[![Descargas totales](https://img.shields.io/github/downloads/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/total?label=descargas%20totales)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases)
-
-Añade los dominios de clérigo del Conocimiento, la Naturaleza y la Tempestad del *Player's Handbook* de 2014 a la progresión de clérigo de 2024.
+> Añade los dominios de clérigo del **Conocimiento**, la **Naturaleza** y la **Tempestad** del *Player's Handbook* de 2014 a la progresión de clérigo de **2024**.
 
 ## Estado
 
@@ -40,7 +37,13 @@ Actívalo junto con dnd5e y el PHB 2024 en el mundo correspondiente.
 
 El compendio nativo **D&D 2024 - Cleric Domains** contiene 19 documentos organizados en tres carpetas. Arrastra el dominio y sus rasgos al clérigo como lo harías con cualquier contenido de compendio de dnd5e.
 
-Los rasgos se adaptan a los niveles de subclase 3, 6, 10 y 14. Algunas opciones de 2014 requieren gastar un uso de Canalizar divinidad o una configuración manual; cada caso se documenta en la nota secreta para el DJ del rasgo correspondiente.
+| Dominio | Nivel 3 | Nivel 6 | Nivel 10 | Nivel 14 |
+| --- | --- | --- | --- | --- |
+| Conocimiento | Bendiciones del Conocimiento, Conocimiento de las Eras | Leer Pensamientos | Lanzamiento Potente de Conjuros | Visiones del Pasado |
+| Naturaleza | Acólito de la Naturaleza, Encantar Animales y Plantas | Amortiguar los Elementos | Golpe Divino | Maestro de la Naturaleza |
+| Tempestad | Competencias Adicionales, Ira de la Tormenta, Ira Destructiva | Golpe Atronador | Golpe Divino | Nacido de la Tormenta |
+
+Los rasgos se adaptan a los niveles de subclase 3, 6, 10 y 14. Algunas opciones de 2014 requieren gastar un uso de Canalizar divinidad o una configuración manual; cada caso se documenta en la nota secreta para el DM del rasgo correspondiente.
 
 En el Dominio de la Tempestad, elige relámpago o trueno en la tirada de daño de Ira de la Tormenta. Usa la actividad de Nacido de la Tormenta para mostrar un recordatorio de cuándo ajustar la velocidad de vuelo en la ficha.
 
@@ -57,7 +60,7 @@ Los identificadores de documentos, UUID y automatizaciones se conservan estables
 
 ## Limitaciones
 
-No todas las capacidades de las subclases de 2014 pueden automatizarse sin intervención. Las notas de DJ indican las acciones manuales necesarias.
+No todas las capacidades de las subclases de 2014 pueden automatizarse sin intervención. Las notas de DM indican las acciones manuales necesarias.
 
 ## Soporte y contribuciones
 

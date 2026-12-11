@@ -2,19 +2,16 @@
 
 [Español](README.md) | **English**
 
+![Foundry VTT verified](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/main/module.json&query=%24.compatibility.verified&label=Foundry%20VTT%20verified&color=blue&logo=foundryvirtualtabletop&logoColor=white)
+![dnd5e verified](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/main/module.json&query=%24.relationships.systems%5B0%5D.compatibility.verified&label=dnd5e%20verified&color=blue&logo=dungeonsanddragons&logoColor=red)
+[![Downloads](https://img.shields.io/github/downloads/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/total?label=Downloads)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases)
+
+
 <p align="center">
   <img src="docs/foundry/assets/banner-cleric-domains.webp" alt="D&D5e Cleric Domains: three classic Cleric domains">
 </p>
 
-![Foundry minimum](https://img.shields.io/badge/Foundry_min-14.367%2B-green)
-![Foundry verified](https://img.shields.io/badge/Foundry_verified-14.371-blue)
-![dnd5e minimum](https://img.shields.io/badge/dnd5e_min-6.0.3%2B-blue)
-![dnd5e verified](https://img.shields.io/badge/dnd5e_verified-6.1.2-blue)
-[![Latest release](https://img.shields.io/github/v/release/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains?label=release)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/latest/total?label=downloads)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases/latest)
-[![Total downloads](https://img.shields.io/github/downloads/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/total?label=total%20downloads)](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases)
-
-Adds the 2014 Knowledge, Nature, and Tempest Cleric domains to the 2024 Cleric progression.
+> Adds the **Knowledge**, **Nature**, and **Tempest** Cleric domains from the 2014 *Player's Handbook* to the **2024** Cleric progression.
 
 ## Status
 
@@ -40,7 +37,13 @@ Enable the module alongside dnd5e and PHB 2024 in the relevant world.
 
 The native **D&D 2024 - Cleric Domains** compendium contains 19 documents in three folders. Drag a domain and its features to a Cleric as you would any other dnd5e compendium content.
 
-Features are adapted to subclass levels 3, 6, 10, and 14. Some 2014 options need a Channel Divinity use or manual configuration; each case is documented in that feature's secret GM note.
+| Domain | Level 3 | Level 6 | Level 10 | Level 14 |
+| --- | --- | --- | --- | --- |
+| Knowledge Domain | Blessings of Knowledge, Knowledge of the Ages | Read Thoughts | Potent Spellcasting | Visions of the Past |
+| Nature Domain | Acolyte of Nature, Charm Animals and Plants | Dampen Elements | Divine Strike | Master of Nature |
+| Tempest Domain | Bonus Proficiencies, Wrath of the Storm, Destructive Wrath | Thunderous Strike | Divine Strike | Stormborn |
+
+Features are adapted to subclass levels 3, 6, 10, and 14. Some 2014 options need a Channel Divinity use or manual configuration; each case is documented in that feature's secret DM note.
 
 For the Tempest Domain, choose lightning or thunder when rolling damage for Wrath of the Storm. Use the Stormborn activity for a reminder of when to adjust flying speed on the character sheet.
 
@@ -57,7 +60,7 @@ Document IDs, UUIDs, and automation identifiers remain stable. Imported actor co
 
 ## Limitations
 
-Not every 2014 subclass capability can be automated without user input. GM notes identify the required manual actions.
+Not every 2014 subclass capability can be automated without user input. DM notes identify the required manual actions.
 
 ## Support and contributions
 
